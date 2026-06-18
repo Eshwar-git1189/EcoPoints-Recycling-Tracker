@@ -39,7 +39,7 @@ public class Household implements Serializable {
 	public List<RecyclingEvent> getEvents() {
 		return events;
 	}
-	public double getTotalScore() {
+	public double getTotalPoints() {
 		return totalPoints;
 	}
 	
