@@ -14,6 +14,7 @@ public class EcoPointsRecyclingTracker {
 	private  static Map<String, Household> householdsMap = new HashMap<>(); // Task 2
 	static public void main(String[] args) {
 		// TODO Auto-generated method stub
+		loadHouseholdsFromFile();
 		boolean running = true;
 		while(running) {
 			System.out.println("\n=== Eco-Points Recycling Tracker ===");
@@ -196,6 +197,47 @@ public class EcoPointsRecyclingTracker {
 
 		// Print total community weight
 		System.out.println("Total Community Recycling Weight: " + totalWeight + " kg");
+	}
+	
+	
+	// Task 5
+	private static void saveHouseholdsToFile() {
+		try {
+			// Create a FileOutputStream to write to the file named "households.ser"
+			ObjectOutputStream out = new ObjectOutputStream(
+				new FileOutputStream("households.ser")
+			);
+			// Write the entire households map to the file
+			out.writeObject(householdsMap);
+
+			// If successful, no message is printed here — could add confirmation if you like
+		} catch (IOException e) {
+			// Task 8
+			// If something goes wrong while saving, print an error message
+			System.out.println("Error saving data: " + e.getMessage());
+		}
+	}
+	
+	@SuppressWarnings("unchecked") // Suppresses unchecked cast warning when reading the object
+	private static void loadHouseholdsFromFile() {
+		// Use a try-with-resources block to automatically close the input stream
+		try (
+			// Open an ObjectInputStream to read from the file "households.ser"
+			ObjectInputStream in = new ObjectInputStream(new FileInputStream("households.ser"))
+		) {
+			// Read the object from the file and cast it back to the correct type
+			householdsMap = (Map<String, Household>) in.readObject();
+
+			// Confirmation message to let the user know data was loaded
+			System.out.println("Household data loaded.");
+		} catch (FileNotFoundException e) {
+			// Task 8
+			// If the file doesn't exist yet, that's okay — start with empty data
+			System.out.println("No saved data found. Starting fresh.");
+		} catch (IOException | ClassNotFoundException e) {
+			// Handle other errors, like if the file is corrupted or unreadable
+			System.out.println("Error loading data: " + e.getMessage());
+		}
 	}
 
 
