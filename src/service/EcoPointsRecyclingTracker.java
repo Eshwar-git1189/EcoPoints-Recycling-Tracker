@@ -28,6 +28,31 @@ public class EcoPointsRecyclingTracker {
             
             String choice = sc.nextLine();
             // You will handle the choice entered here using switch(case)
+			switch (choice) {
+            case "1":
+                registerHousehold();
+                break;
+            case "2":
+                logRecyclingEvent();
+                break;
+            case "3":
+                displayHouseholds();
+                break;
+            case "4":
+                displayHouseholdEvents();
+                break;
+            case "5":
+                generateReports();
+                break;
+            case "6":
+                saveHouseholdsToFile();
+                running = false;
+                System.out.println("Data saved. Goodbye!");
+                break;
+            default:
+                System.out.println("Invalid choice. Please select 1-6.");
+        }
+
          }
 	}
 	
